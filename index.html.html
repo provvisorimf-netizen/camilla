@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dott.ssa Camilla Calamai — Psicologa Psicoterapeuta Prato</title>
+<meta name="description" content="Dott.ssa Camilla Calamai, psicologa e psicoterapeuta cognitivo-comportamentale a Prato. Tel: 339 600 3331">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Camilla Calamai","honorificPrefix":"Dott.ssa","jobTitle":"Psicologa e Psicoterapeuta","telephone":"+393396003331","address":{"@type":"PostalAddress","streetAddress":"Viale Montegrappa 304","addressLocality":"Prato","postalCode":"59100","addressCountry":"IT"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Chi è lo psicologo?","acceptedAnswer":{"@type":"Answer","text":"Lo psicologo è un professionista laureato in psicologia, iscritto all'Albo, che si occupa di valutazione, sostegno e consulenza psicologica."}},{"@type":"Question","name":"Chi è lo psicoterapeuta?","acceptedAnswer":{"@type":"Answer","text":"Lo psicoterapeuta è uno psicologo o medico con specializzazione in psicoterapia, abilitato a trattare disturbi psicologici con tecniche terapeutiche specifiche."}},{"@type":"Question","name":"Quanto dura una seduta?","acceptedAnswer":{"@type":"Answer","text":"Una seduta dura in genere 50 minuti. La frequenza dipende dal percorso concordato, solitamente settimanale all'inizio."}},{"@type":"Question","name":"È possibile fare sedute online?","acceptedAnswer":{"@type":"Answer","text":"Sì, offro sedute online su tutto il territorio italiano, con la stessa efficacia delle sedute in presenza."}}]}]}
+</script>
+<!-- Design & Development: Mariana Radova · designermara.it · 2025 -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   PALETTE ZEN — chiaro, crema, naturale
+══════════════════════════════════════ */
+:root{
+  --sand:   #F5F0E8;
+  --cream:  #FDFAF5;
+  --stone:  #8A8078;
+  --dark:   #2A2420;
+  --sage:   #7A9E8A;
+  --gold:   #B8956A;
+  --gold2:  #D4A96A;
+  --warm:   #E8E0D4;
+  --text:   #3A3028;
+  --light:  #6A5E52;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--cream);font-family:'DM Sans',sans-serif;cursor:none}
+
+/* VIDEO */
+#vwrap{position:fixed;inset:0;z-index:0;background:var(--cream)}
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.bgv.on{opacity:1}
+
+/* OVERLAY leggero per testi scuri su sfondo chiaro */
+#ov{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(253,250,245,0.45) 0%,
+    rgba(253,250,245,0.15) 30%,
+    rgba(253,250,245,0.15) 70%,
+    rgba(253,250,245,0.55) 100%)}
+#ov.strong{background:rgba(253,250,245,0.65)}
+
+/* CURSORE */
+#cur{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--sage);pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#curR{position:fixed;width:30px;height:30px;border-radius:50%;border:1px solid rgba(122,158,138,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+#curR.h{width:52px;height:52px;border-color:rgba(122,158,138,0.9)}
+
+/* TRANSIZIONE */
+#tr{position:fixed;inset:0;background:var(--cream);z-index:600;opacity:1;pointer-events:none;transition:opacity .6s ease}
+#tr.hide{opacity:0}
+
+/* UI */
+#bar{position:fixed;top:0;left:0;height:1px;background:linear-gradient(to right,transparent,var(--sage),transparent);z-index:300;transition:width .8s ease;width:0}
+
+#logo{position:fixed;top:28px;left:44px;z-index:300;
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--dark);
+}
+#logo em{font-style:italic;color:var(--sage)}
+
+#nav{position:fixed;right:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:300}
+.nd{width:6px;height:6px;border-radius:50%;background:rgba(42,36,32,0.15);cursor:none;transition:all .4s}
+.nd.on{background:var(--sage);transform:scale(1.7);box-shadow:0 0 10px rgba(122,158,138,0.4)}
+
+#num{position:fixed;left:44px;bottom:36px;z-index:300;display:flex;align-items:baseline;gap:8px}
+.nc{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;font-style:italic;color:rgba(42,36,32,0.15);line-height:1;transition:all .5s}
+.ns{width:16px;height:1px;background:rgba(42,36,32,0.1)}
+.nt{font-size:10px;font-weight:200;letter-spacing:.12em;color:rgba(42,36,32,0.18)}
+
+#hint{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#hint.on{opacity:1}
+.ht{font-size:9px;font-weight:200;letter-spacing:.45em;text-transform:uppercase;color:var(--light)}
+.htr{width:1px;height:42px;background:rgba(42,36,32,0.1);position:relative;overflow:hidden}
+.hf{position:absolute;top:-100%;width:100%;height:100%;background:linear-gradient(to bottom,transparent,var(--sage));animation:hfa 2s ease-in-out infinite}
+@keyframes hfa{0%{top:-100%}60%,100%{top:100%}}
+
+/* SCENE */
+.scene{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.scene.on{display:flex}
+.el{opacity:0;transition:opacity 1.1s ease,transform 1.1s ease}
+
+.tag{font-size:10px;font-weight:300;letter-spacing:.45em;text-transform:uppercase;color:var(--stone);display:flex;align-items:center;gap:14px;transform:translateY(8px)}
+.tl{width:22px;height:1px;background:var(--sage);opacity:.6}
+
+/* ══ S1 — APERTURA zen, sfondo bianco ══ */
+#s1{text-align:center;gap:0;background:var(--cream)}
+
+.op-pre{font-size:10px;font-weight:200;letter-spacing:.5em;text-transform:uppercase;color:var(--stone);margin-bottom:0;transform:translateY(6px)}
+
+/* Nome in corsivo elegante */
+.op-name-wrap{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6vw,82px);
+  font-weight:300;
+  font-style:italic;
+  letter-spacing:.08em;
+  color:var(--dark);
+  min-height:1.2em;
+  display:flex;align-items:center;justify-content:center;
+  margin:20px 0 12px;
+}
+.tw-cursor{display:inline-block;width:2px;height:.85em;background:var(--sage);margin-left:3px;vertical-align:middle;animation:twb .85s step-end infinite}
+@keyframes twb{0%,100%{opacity:1}50%{opacity:0}}
+
+.op-role{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(11px,1.3vw,14px);
+  font-weight:300;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--stone);
+  transform:translateY(8px);margin-bottom:6px;
+}
+.op-albo{
+  font-size:10px;font-weight:200;letter-spacing:.18em;
+  color:var(--sage);
+  transform:translateY(8px);
+}
+
+/* linea decorativa zen */
+.zen-line{
+  display:flex;align-items:center;gap:12px;
+  margin:22px auto 0;
+  transform:translateY(8px);
+}
+.zl{width:0;height:1px;background:var(--sage);opacity:.5;transition:width 1.6s ease}
+.zl.go{width:60px}
+.zd{width:5px;height:5px;border-radius:50%;background:var(--sage);opacity:.4}
+
+/* ══ S2 — HERO ══ */
+.hey{font-size:10px;font-weight:300;letter-spacing:.4em;text-transform:uppercase;color:var(--stone);display:flex;align-items:center;gap:16px;transform:translateY(8px)}
+.eyl{width:24px;height:1px;background:var(--sage);opacity:.5}
+
+.ht1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(60px,9vw,128px);font-weight:300;line-height:.92;
+  color:var(--dark);letter-spacing:-.02em;text-align:center;
+  transform:translateY(24px);
+}
+.ht1 em{
+  font-style:italic;display:block;color:var(--sage);
+}
+
+.sub{font-size:clamp(15px,1.7vw,18px);font-weight:300;line-height:2;color:var(--stone);max-width:500px;text-align:center;transform:translateY(16px)}
+.sub strong{color:var(--dark);font-weight:400}
+
+.ctas{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;transform:translateY(12px)}
+.btn{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;padding:17px 44px;border:none;cursor:none;position:relative;overflow:hidden;transition:transform .3s;pointer-events:all}
+.btn.p{background:var(--sage);color:#fff}
+.btn.p::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s}
+.btn.p:hover::before{transform:translateX(100%)}
+.btn.g{background:none;color:var(--dark);border:1px solid rgba(42,36,32,0.25)}
+.btn.g:hover{border-color:var(--sage);color:var(--sage)}
+.btn:hover{transform:translateY(-2px)}
+
+/* ══ S3 — CHI SONO ══ */
+#s3{padding:0 8%;display:none;grid-template-columns:1fr 1fr;gap:48px;align-items:start;text-align:left}
+#s3.on{display:grid}
+
+.card{background:rgba(253,250,245,0.82);border:1px solid rgba(122,158,138,0.2);padding:36px;position:relative;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--sage),transparent)}
+
+.s3n{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;font-style:italic;line-height:1.05;color:var(--dark);margin:16px 0 20px}
+.s3n span{font-style:normal;font-size:.75em;display:block;color:var(--stone);letter-spacing:.05em}
+.s3b{font-size:14px;font-weight:300;line-height:1.95;color:var(--text);margin-bottom:14px}
+.s3b strong{color:var(--sage);font-weight:400}
+.s3l{list-style:none;display:flex;flex-direction:column;gap:11px}
+.s3l li{display:flex;gap:12px;font-size:13px;font-weight:300;line-height:1.7;color:var(--text)}
+.ld{width:4px;height:4px;border-radius:50%;background:var(--sage);opacity:.7;flex-shrink:0;margin-top:8px}
+
+.fc-tit{font-size:9px;font-weight:300;letter-spacing:.32em;text-transform:uppercase;color:var(--stone);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.fc-tit::after{content:'';flex:1;height:1px;background:rgba(122,158,138,0.2)}
+.fci{padding:11px 0;border-bottom:1px solid rgba(122,158,138,0.12)}
+.fci:last-child{border-bottom:none}
+.fcy{font-size:9px;font-weight:300;letter-spacing:.15em;color:var(--stone);margin-bottom:3px}
+.fcd{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;font-style:italic;color:var(--sage);line-height:1.3;margin-bottom:2px}
+.fci2{font-size:11px;font-weight:300;color:var(--text)}
+.bgs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.bg2{font-size:8px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--sage);padding:5px 12px}
+
+/* ══ S4 — PERCORSI ══ */
+#s4{padding:0 7%;display:none;flex-direction:column;align-items:flex-start;justify-content:center}
+#s4.on{display:flex}
+
+.s4t{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,52px);font-weight:300;color:var(--dark)}
+.s4t em{font-style:italic;color:var(--sage)}
+.pgr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%;margin-top:28px}
+
+.pc{
+  background:rgba(253,250,245,0.78);
+  border:1px solid rgba(122,158,138,0.18);
+  padding:28px 24px;position:relative;overflow:hidden;cursor:none;
+  transition:background .4s,border-color .4s,box-shadow .4s;
+  opacity:0;transform:translateY(28px);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  pointer-events:all;
+}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.pc:hover{background:rgba(253,250,245,0.95);border-color:rgba(122,158,138,0.4);box-shadow:0 8px 40px rgba(122,158,138,0.12)}
+.pc:hover::before{transform:scaleX(1)}
+
+.pc-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;font-style:italic;color:rgba(122,158,138,0.12);position:absolute;top:12px;right:16px;line-height:1;user-select:none}
+.pc-ico{width:36px;height:36px;border:1px solid rgba(122,158,138,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:border-color .4s,background .4s}
+.pc:hover .pc-ico{border-color:var(--sage);background:rgba(122,158,138,0.08)}
+.pc-tit{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--dark);line-height:1.2;margin-bottom:10px}
+.pc-tit em{font-style:italic;color:var(--sage)}
+.pc-desc{font-size:12px;font-weight:300;line-height:1.8;color:var(--text);margin-bottom:14px}
+
+/* accordion tendina */
+.pc-toggle{
+  font-size:10px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sage);cursor:pointer;pointer-events:all;
+  display:flex;align-items:center;gap:8px;
+  border:none;background:none;padding:0;
+  transition:color .3s;
+}
+.pc-toggle:hover{color:var(--dark)}
+.pc-toggle-icon{
+  width:16px;height:16px;border:1px solid var(--sage);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;transition:transform .3s,background .3s;
+  flex-shrink:0;
+}
+.pc-toggle.open .pc-toggle-icon{transform:rotate(45deg);background:var(--sage);color:#fff}
+
+.pc-sub{
+  max-height:0;overflow:hidden;
+  transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s ease;
+  opacity:0;
+}
+.pc-sub.open{max-height:300px;opacity:1}
+
+.pc-sub-list{
+  list-style:none;
+  padding-top:14px;
+  display:flex;flex-direction:column;gap:8px;
+  border-top:1px solid rgba(122,158,138,0.15);
+  margin-top:12px;
+}
+.pc-sub-list li{
+  display:flex;gap:8px;
+  font-size:12px;font-weight:300;line-height:1.6;color:var(--text);
+}
+.sub-dot{width:3px;height:3px;border-radius:50%;background:var(--sage);flex-shrink:0;margin-top:7px}
+
+/* ══ S5 — TESTIMONIANZE ══ */
+.qn{display:flex;gap:14px;justify-content:center;margin-bottom:40px;transform:translateY(10px)}
+.qd{width:24px;height:2px;background:rgba(42,36,32,0.12);cursor:none;transition:background .3s,width .3s}
+.qd.on{background:var(--sage);width:44px}
+.qw{position:relative;min-height:300px}
+.qi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .8s}
+.qi.on{opacity:1;position:relative}
+.qm{font-family:'Cormorant Garamond',serif;font-size:90px;font-weight:300;color:rgba(122,158,138,0.15);line-height:.7;display:block;margin-bottom:8px}
+.qt{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:400;font-style:italic;line-height:1.65;color:var(--dark);max-width:760px;margin:0 auto 28px}
+.qt strong{color:var(--sage);font-weight:500}
+.qa{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;color:var(--stone);display:flex;align-items:center;gap:16px}
+.ql{width:20px;height:1px;background:rgba(122,158,138,0.4)}
+
+/* ══ S6 — FAQ ══ */
+#s6{padding:0 9%;display:none;flex-direction:column;align-items:flex-start;justify-content:center}
+#s6.on{display:flex}
+
+.s6t{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.8vw,52px);font-weight:300;color:var(--dark);margin-bottom:36px}
+.s6t em{font-style:italic;color:var(--sage)}
+
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%}
+
+.faq-item{
+  background:rgba(253,250,245,0.75);
+  border:1px solid rgba(122,158,138,0.15);
+  overflow:hidden;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;transform:translateY(16px);
+}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;pointer-events:all;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 24px;gap:16px;text-align:left;
+  transition:background .3s;
+}
+.faq-q:hover{background:rgba(122,158,138,0.06)}
+.faq-q-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:400;color:var(--dark);line-height:1.3;
+  transition:color .3s;
+}
+.faq-item.open .faq-q-text{color:var(--sage)}
+.faq-icon{
+  width:26px;height:26px;border:1px solid rgba(122,158,138,0.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .3s;font-size:14px;color:var(--stone);
+}
+.faq-item.open .faq-icon{background:var(--sage);border-color:var(--sage);color:#fff;transform:rotate(45deg)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-ans{max-height:200px}
+.faq-ans-inner{padding:0 24px 20px;font-size:13px;font-weight:300;line-height:1.9;color:var(--text)}
+.faq-ans-inner strong{color:var(--sage);font-weight:400}
+
+/* ══ S7 — PRENOTA ══ */
+.cll{font-size:11px;font-weight:300;letter-spacing:.45em;text-transform:uppercase;color:var(--stone);margin-bottom:28px;transform:translateY(10px)}
+.clt{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,9vw,140px);font-weight:300;font-style:italic;line-height:.9;color:var(--dark);letter-spacing:-.01em;margin-bottom:40px}
+.clt span{display:block;overflow:hidden}
+.cti{display:block;transform:translateY(110%);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.cti.go{transform:translateY(0)}
+.cte{color:var(--sage)}
+
+.clc{display:flex;gap:52px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;transform:translateY(10px);pointer-events:all}
+.cc{display:flex;flex-direction:column;gap:7px}
+.ccl2{font-size:11px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--stone)}
+.ccv{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;font-style:italic;color:var(--sage)}
+
+.clb{transform:translateY(10px);pointer-events:all}
+.bcl{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#fff;background:var(--sage);padding:20px 56px;border:none;cursor:none;position:relative;overflow:hidden;transition:transform .3s,background .3s}
+.bcl::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform .8s}
+.bcl:hover::before{transform:translateX(100%)}
+.bcl:hover{transform:translateY(-2px);background:#5D8A72}
+.cred{position:absolute;bottom:26px;right:42px;font-size:9px;font-weight:200;letter-spacing:.15em;color:rgba(42,36,32,0.2);transform:translateY(6px)}
+
+@media(max-width:768px){
+  #s3.on{display:grid;grid-template-columns:1fr}
+  .pgr{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .clc{gap:24px}
+  #s4,#s6{padding:0 16px;overflow-y:auto}
+}
+</style>
+</head>
+<body>
+
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dott.ssa Camilla Calamai — Psicologa Psicoterapeuta Prato</h1>
+
+<div id="cur"></div><div id="curR"></div>
+<div id="tr"></div>
+
+<!-- VIDEO: S1=bianco, S2=v0, S3=v1, S4=v2, S5=v3, S6=v4, S7=v5 -->
+<div id="vwrap">
+  <video class="bgv" id="v0" src="01-zen-apertura.mp4"  loop muted playsinline preload="auto"></video>
+  <video class="bgv" id="v1" src="02-zen-cammino.mp4"   loop muted playsinline preload="auto"></video>
+  <video class="bgv" id="v2" src="03-zen-acqua.mp4"     loop muted playsinline preload="auto"></video>
+  <video class="bgv" id="v3" src="04-zen-bamboo.mp4"    loop muted playsinline preload="auto"></video>
+  <video class="bgv" id="v4" src="05-zen-studio.mp4"    loop muted playsinline preload="auto"></video>
+  <video class="bgv" id="v5" src="06-zen-chiusura.mp4"  loop muted playsinline preload="auto"></video>
+</div>
+<div id="ov"></div>
+
+<div id="bar"></div>
+<div id="logo">Camilla <em>Calamai</em></div>
+<div id="nav">
+  <div class="nd on" onclick="go(0)"></div>
+  <div class="nd" onclick="go(1)"></div>
+  <div class="nd" onclick="go(2)"></div>
+  <div class="nd" onclick="go(3)"></div>
+  <div class="nd" onclick="go(4)"></div>
+  <div class="nd" onclick="go(5)"></div>
+  <div class="nd" onclick="go(6)"></div>
+</div>
+<div id="num"><span class="nc" id="nc">01</span><span class="ns"></span><span class="nt">/ 07</span></div>
+<div id="hint"><span class="ht">Scorri per iniziare</span><div class="htr"><div class="hf"></div></div></div>
+
+<!-- S1 APERTURA -->
+<div class="scene on" id="s1" style="text-align:center;gap:0;background:var(--cream)">
+  <span class="el tag" id="a1" style="justify-content:center"><div class="tl"></div>Prato &middot; Toscana<div class="tl"></div></span>
+  <div class="el" id="a2" style="margin:18px 0 0">
+    <div class="op-name-wrap"><span id="tw-text"></span><span class="tw-cursor" id="tw-cur"></span></div>
+  </div>
+  <span class="el op-role" id="a3">Psicologa &middot; Psicoterapeuta Cognitivo-Comportamentale</span>
+  <span class="el op-albo" id="a4">Iscritta all&rsquo;Albo degli Psicologi della Toscana</span>
+  <div class="el zen-line" id="a5">
+    <div class="zl" id="zl1"></div>
+    <div class="zd"></div>
+    <div class="zl" id="zl2"></div>
+  </div>
+</div>
+
+<!-- S2 HERO -->
+<div class="scene" id="s2" style="text-align:center;gap:26px;padding:0 48px">
+  <div class="el hey" id="b1"><div class="eyl"></div>Psicologa &middot; Psicoterapeuta &middot; Prato &amp; Online<div class="eyl"></div></div>
+  <div>
+    <div style="overflow:hidden"><span class="el ht1" id="b2" style="display:block">Uno spazio</span></div>
+    <div style="overflow:hidden"><span class="el ht1" id="b3" style="display:block"><em>per stare bene.</em></span></div>
+  </div>
+  <p class="el sub" id="b4">Un percorso su misura &mdash; <strong>in presenza a Prato</strong> o online,<br>al tuo ritmo, con la cura che meriti.</p>
+  <div class="el ctas" id="b5">
+    <button class="btn p" onclick="go(6)">Prenota il colloquio</button>
+    <button class="btn g" onclick="go(3)">Scopri i percorsi</button>
+  </div>
+</div>
+
+<!-- S3 CHI SONO -->
+<div class="scene" id="s3">
+  <div class="el" id="c1" style="transform:translateX(-60px)">
+    <div class="card">
+      <div class="tag" style="margin-bottom:16px"><div class="tl"></div>Chi sono</div>
+      <div class="s3n"><span>Dott.ssa</span>Camilla Calamai</div>
+      <p class="s3b">Sono psicologa e psicoterapeuta <strong>cognitivo-comportamentale</strong>, esercito la libera professione a <strong>Prato</strong>. Mi occupo di consulenza, psicodiagnosi e psicoterapia per adulti.</p>
+      <ul class="s3l">
+        <li><span class="ld"></span>Solida alleanza terapeutica come fondamento del percorso</li>
+        <li><span class="ld"></span>Approccio CBT basato sull&rsquo;evidenza scientifica</li>
+        <li><span class="ld"></span>Obiettivi concordati, focalizzati sul problema reale</li>
+        <li><span class="ld"></span>In presenza a Prato o online su tutta Italia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="el" id="c2" style="transform:translateX(60px)">
+    <div class="card">
+      <div class="fc-tit">Formazione</div>
+      <div class="fci"><div class="fcy">2012 &ndash; 2015</div><div class="fcd">Diploma Specializzazione Psicoterapia</div><div class="fci2">Scuola Cognitiva di Firenze &middot; 30 e lode</div></div>
+      <div class="fci"><div class="fcy">2001 &ndash; 2008</div><div class="fcd">Laurea Magistrale in Psicologia</div><div class="fci2">Universit&agrave; degli Studi di Firenze</div></div>
+      <div class="fci"><div class="fcy">2015</div><div class="fcd">Master Disturbi Trauma Correlati</div><div class="fci2">Certificazione internazionale</div></div>
+      <div class="fci"><div class="fcy">2022</div><div class="fcd">Psicoterapeuta Certificata Serenis</div><div class="bgs"><span class="bg2">CBT</span><span class="bg2">Trauma</span><span class="bg2">Verified</span></div></div>
+      <div class="fci"><div class="fcy">Maggio 2025</div><div class="fcd">HR &middot; Addetto Risorse Umane</div><div class="fci2">Nuovo titolo in acquisizione</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 PERCORSI -->
+<div class="scene" id="s4">
+  <div class="el" id="d1">
+    <div class="tag" style="margin-bottom:12px"><div class="tl"></div>Percorsi terapeutici</div>
+    <div class="s4t">Il percorso <em>giusto per te.</em></div>
+  </div>
+  <div class="pgr">
+
+    <div class="pc" id="p1">
+      <span class="pc-num">01</span>
+      <div class="pc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A9E8A" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div class="pc-tit">Psicoterapia <em>individuale</em></div>
+      <div class="pc-desc">Un percorso personalizzato per adulti che attraversano un momento difficile e desiderano ritrovare equilibrio e benessere.</div>
+      <button class="pc-toggle" onclick="toggleSub(this)">
+        <span>Aree di intervento</span>
+        <span class="pc-toggle-icon">+</span>
+      </button>
+      <div class="pc-sub">
+        <ul class="pc-sub-list">
+          <li><span class="sub-dot"></span>Percorsi di crescita personale</li>
+          <li><span class="sub-dot"></span>Autostima e fiducia in s&eacute;</li>
+          <li><span class="sub-dot"></span>Disturbi relazionali</li>
+          <li><span class="sub-dot"></span>Disturbi d&rsquo;ansia e attacchi di panico</li>
+          <li><span class="sub-dot"></span>Disturbi dell&rsquo;umore</li>
+          <li><span class="sub-dot"></span>Elaborazione di eventi traumatici</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pc" id="p2">
+      <span class="pc-num">02</span>
+      <div class="pc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A9E8A" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="pc-tit">Sostegno alla <em>genitorialit&agrave;</em></div>
+      <div class="pc-desc">Percorsi orientati a una migliore gestione delle situazioni difficili con figli in età evolutiva e adolescenziale.</div>
+      <button class="pc-toggle" onclick="toggleSub(this)">
+        <span>Aree di intervento</span>
+        <span class="pc-toggle-icon">+</span>
+      </button>
+      <div class="pc-sub">
+        <ul class="pc-sub-list">
+          <li><span class="sub-dot"></span>Gestione dei conflitti familiari</li>
+          <li><span class="sub-dot"></span>Supporto genitoriale in adolescenza</li>
+          <li><span class="sub-dot"></span>Difficolt&agrave; comportamentali dei figli</li>
+          <li><span class="sub-dot"></span>Comunicazione efficace in famiglia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pc" id="p3">
+      <span class="pc-num">03</span>
+      <div class="pc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A9E8A" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <div class="pc-tit">HR &middot; Risorse <em>Umane</em></div>
+      <div class="pc-desc">Consulenza psicologica applicata al contesto lavorativo e organizzativo. Per professionisti, aziende e HR manager.</div>
+      <button class="pc-toggle" onclick="toggleSub(this)">
+        <span>Servizi disponibili</span>
+        <span class="pc-toggle-icon">+</span>
+      </button>
+      <div class="pc-sub">
+        <ul class="pc-sub-list">
+          <li><span class="sub-dot"></span>Analisi del fabbisogno formativo aziendale</li>
+          <li><span class="sub-dot"></span>Ricerca e selezione del personale</li>
+          <li><span class="sub-dot"></span>Colloqui di selezione e assessment</li>
+          <li><span class="sub-dot"></span>Gestione del benessere organizzativo</li>
+          <li><span class="sub-dot"></span>Supporto al burnout professionale</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- S5 TESTIMONIANZE -->
+<div class="scene" id="s5" style="text-align:center;padding:0 8%">
+  <div class="el tag" id="e1" style="justify-content:center;margin-bottom:36px"><div class="tl"></div>Chi ha scelto Camilla<div class="tl"></div></div>
+  <div class="el qn" id="e2">
+    <div class="qd on" onclick="sq(0)"></div>
+    <div class="qd" onclick="sq(1)"></div>
+    <div class="qd" onclick="sq(2)"></div>
+    <div class="qd" onclick="sq(3)"></div>
+  </div>
+  <div class="qw">
+    <div class="qi on" id="q0"><span class="qm">&ldquo;</span><p class="qt">In un momento in cui tutto sembrava sfuggirmi, &egrave; riuscita a farmi <strong>ricongiunere con me stessa</strong>, attenuando incertezze, paure e ansie.</p><div class="qa"><div class="ql"></div>Rita<div class="ql"></div></div></div>
+    <div class="qi" id="q1"><span class="qm">&ldquo;</span><p class="qt">Mi ha <strong>completamente cambiato la vita</strong>. In pochi mesi progressi che mai avrei immaginato. Competente, preparatissima, empatica.</p><div class="qa"><div class="ql"></div>Alice<div class="ql"></div></div></div>
+    <div class="qi" id="q2"><span class="qm">&ldquo;</span><p class="qt">Grazie a lei ho imparato a uscire da <strong>ansie, panico e paure</strong>. Non smetterò mai di ringraziarla.</p><div class="qa"><div class="ql"></div>Patrizia<div class="ql"></div></div></div>
+    <div class="qi" id="q3"><span class="qm">&ldquo;</span><p class="qt">La sua <strong>professionalit&agrave; e sensibilit&agrave;</strong> mi hanno aiutata a continuare con fiducia e serenità.</p><div class="qa"><div class="ql"></div>Silvia<div class="ql"></div></div></div>
+  </div>
+</div>
+
+<!-- S6 FAQ -->
+<div class="scene" id="s6">
+  <div class="el" id="g1" style="width:100%">
+    <div class="tag" style="margin-bottom:24px"><div class="tl"></div>Domande frequenti</div>
+    <div class="s6t">Hai qualche <em>domanda?</em></div>
+  </div>
+  <div class="faq-grid" id="faq-grid">
+    <div class="faq-item" id="f1">
+      <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Chi &egrave; lo psicologo?</span><span class="faq-icon">+</span></button>
+      <div class="faq-ans"><div class="faq-ans-inner">Lo psicologo &egrave; un professionista con <strong>laurea magistrale in psicologia</strong> e iscrizione all&rsquo;Albo. Si occupa di valutazione, sostegno psicologico e consulenza, senza prescrivere farmaci.</div></div>
+    </div>
+    <div class="faq-item" id="f2">
+      <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Chi &egrave; lo psicoterapeuta?</span><span class="faq-icon">+</span></button>
+      <div class="faq-ans"><div class="faq-ans-inner">Lo psicoterapeuta &egrave; uno psicologo con <strong>specializzazione quadriennale in psicoterapia</strong>. &Egrave; abilitato a trattare disturbi psicologici con tecniche terapeutiche specifiche, come la CBT.</div></div>
+    </div>
+    <div class="faq-item" id="f3">
+      <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quanto dura una seduta?</span><span class="faq-icon">+</span></button>
+      <div class="faq-ans"><div class="faq-ans-inner">Una seduta dura in genere <strong>50 minuti</strong>. La frequenza viene concordata insieme, solitamente settimanale all&rsquo;inizio, poi può diradarsi con il progredire del percorso.</div></div>
+    </div>
+    <div class="faq-item" id="f4">
+      <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Il percorso ha una durata fissa?</span><span class="faq-icon">+</span></button>
+      <div class="faq-ans"><div class="faq-ans-inner">No. La durata dipende dagli <strong>obiettivi concordati</strong> e dal tipo di percorso. Alcuni sono brevi e focalizzati, altri richiedono più tempo. Lo decidiamo insieme fin dal primo colloquio.</div></div>
+    </div>
+    <div class="faq-item" id="f5">
+      <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">&Egrave; possibile fare sedute online?</span><span class="faq-icon">+</span></button>
+      <div class="faq-ans"><div class="faq-ans-inner">S&igrave;, offro sedute <strong>online su tutto il territorio italiano</strong> via videochiamata. Sono efficaci esattamente come le sedute in presenza e permettono maggiore flessibilit&agrave;.</div></div>
+    </div>
+    <div class="faq-item" id="f6">
+      <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Come funziona il primo colloquio?</span><span class="faq-icon">+</span></button>
+      <div class="faq-ans"><div class="faq-ans-inner">Il primo colloquio &egrave; un incontro conoscitivo a <strong>tariffa ridotta</strong>. Si parla della tua situazione e si valuta insieme il percorso pi&ugrave; adatto. Nessun impegno, nessuna pressione.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 PRENOTA -->
+<div class="scene" id="s7" style="text-align:center;padding:0 48px">
+  <div class="el cll" id="h1">Il primo passo</div>
+  <div class="clt"><span><span class="cti" id="ct1">Inizia</span></span><span><span class="cti cte" id="ct2">da qui.</span></span></div>
+  <div class="el clc" id="h2">
+    <div class="cc"><span class="ccl2">Studio</span><span class="ccv">Viale Montegrappa 304, Prato</span></div>
+    <div class="cc"><span class="ccl2">Telefono &middot; WhatsApp</span><span class="ccv">339 600 3331</span></div>
+    <div class="cc"><span class="ccl2">Orari</span><span class="ccv">Lun &ndash; Ven &middot; 08:30&ndash;19:00</span></div>
+  </div>
+  <div class="el clb" id="h3"><button class="bcl">Prenota il primo colloquio</button></div>
+  <div class="el cred" id="h4">Design &middot; Mariana Radova &middot; designermara.it</div>
+</div>
+
+<script>
+/* CURSORE */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY});
+(function cl(){rx+=(cx-rx)*.12;ry+=(cy-ry)*.12;cur.style.left=cx+'px';cur.style.top=cy+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(cl)})();
+document.querySelectorAll('button,[onclick]').forEach(el=>{el.addEventListener('mouseenter',()=>curR.classList.add('h'));el.addEventListener('mouseleave',()=>curR.classList.remove('h'))});
+
+/* VIDEO MAP: scena → indice video (-1=sfondo bianco) */
+const VMAP=[-1,0,1,2,3,4,5,-1];
+const vids=[...document.querySelectorAll('.bgv')];
+vids.forEach(v=>v.load());
+
+function switchVid(si){
+  const vi=VMAP[si];
+  vids.forEach((v,i)=>{
+    if(vi>=0&&i===vi){v.classList.add('on');v.play().catch(()=>{});}
+    else v.classList.remove('on');
+  });
+  const ov=document.getElementById('ov');
+  ov.className=(si===2||si===3||si===5)?'strong':'';
+}
+
+/* TYPEWRITER */
+const NAME='Camilla Calamai';
+let twDone=false;
+function typewriter(cb){
+  if(twDone){cb&&cb();return;}
+  const el=document.getElementById('tw-text');
+  const c=document.getElementById('tw-cur');
+  el.textContent='';c.style.display='inline-block';
+  let i=0;
+  const iv=setInterval(()=>{
+    el.textContent+=NAME[i++];
+    if(i>=NAME.length){clearInterval(iv);twDone=true;setTimeout(()=>{c.style.display='none';cb&&cb();},1800);}
+  },90);
+}
+
+/* SCENE */
+const IDS=['s1','s2','s3','s4','s5','s6','s7'];
+let cur2=0,busy=false;
+
+function go(idx){
+  if(busy||idx===cur2||idx<0||idx>=IDS.length)return;
+  busy=true;
+  const tr=document.getElementById('tr');
+  tr.classList.remove('hide');
+  setTimeout(()=>{
+    document.getElementById(IDS[cur2]).classList.remove('on');
+    resetScene(cur2);
+    cur2=idx;
+    switchVid(idx);
+    updateUI();
+    document.getElementById(IDS[cur2]).classList.add('on');
+    tr.classList.add('hide');
+    setTimeout(()=>{animScene(cur2);busy=false;},600);
+  },480);
+}
+
+function resetScene(idx){
+  document.getElementById(IDS[idx]).querySelectorAll('.el,.pc,.faq-item').forEach(el=>{
+    el.style.opacity='0';el.style.transition='none';
+  });
+  if(idx===2){
+    const c1=document.getElementById('c1'),c2=document.getElementById('c2');
+    if(c1)c1.style.transform='translateX(-60px)';
+    if(c2)c2.style.transform='translateX(60px)';
+  }
+  document.getElementById(IDS[idx]).querySelectorAll('.cti').forEach(c=>c.classList.remove('go'));
+  document.getElementById(IDS[idx]).querySelectorAll('.zl').forEach(z=>{z.style.width='0';z.classList.remove('go');});
+  document.getElementById(IDS[idx]).querySelectorAll('.faq-item.open').forEach(f=>f.classList.remove('open'));
+  document.getElementById(IDS[idx]).querySelectorAll('.faq-ans').forEach(a=>a.style.maxHeight='0');
+}
+
+function fi(id,delay,dur,xform){
+  const el=document.getElementById(id);if(!el)return;
+  setTimeout(()=>{
+    el.style.transition=`opacity ${dur||0.9}s ease, transform ${dur||0.9}s ease`;
+    el.style.opacity='1';
+    if(xform!==undefined)el.style.transform=xform;
+    else{const t=el.style.transform||'';if(t.includes('Y('))el.style.transform='translateY(0)';if(t.includes('X('))el.style.transform='translateX(0)';}
+  },(delay||0)*1000);
+}
+
+function animScene(idx){
+  if(idx===0){
+    fi('a1',0.3,0.8);
+    setTimeout(()=>{
+      const el=document.getElementById('a2');
+      if(el){el.style.transition='opacity .4s ease';el.style.opacity='1';}
+      typewriter(()=>{
+        fi('a3',0.1,0.9);
+        fi('a4',0.5,0.9);
+        setTimeout(()=>{
+          const el=document.getElementById('a5');
+          if(el){el.style.transition='opacity .8s ease,transform .8s ease';el.style.opacity='1';el.style.transform='translateY(0)';}
+          document.querySelectorAll('.zl').forEach(z=>{z.style.transition='width 1.6s ease';z.classList.add('go');});
+          setTimeout(()=>document.getElementById('hint').classList.add('on'),1200);
+        },400);
+      });
+    },900);
+  }
+  if(idx===1){
+    fi('b1',0.2,0.8);
+    setTimeout(()=>{const e=document.getElementById('b2');if(e){e.style.transition='opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)';e.style.opacity='1';e.style.transform='translateY(0)';}},350);
+    setTimeout(()=>{const e=document.getElementById('b3');if(e){e.style.transition='opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)';e.style.opacity='1';e.style.transform='translateY(0)';}},620);
+    fi('b4',1.2,0.9);fi('b5',2.0,0.9);
+  }
+  if(idx===2){fi('c1',0.1,1.0,'translateX(0)');fi('c2',0.35,1.0,'translateX(0)');}
+  if(idx===3){
+    fi('d1',0.1,0.8);
+    ['p1','p2','p3'].forEach((id,j)=>{
+      const el=document.getElementById(id);if(!el)return;
+      setTimeout(()=>{el.style.transition='opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)';el.style.opacity='1';el.style.transform='translateY(0)';},300+j*150);
+    });
+  }
+  if(idx===4){
+    fi('e1',0.2,0.8);fi('e2',0.6,0.8);
+    let qi=0;
+    const qt=setInterval(()=>{if(cur2!==4){clearInterval(qt);return;}qi=(qi+1)%4;sq(qi);},4500);
+  }
+  if(idx===5){
+    fi('g1',0.1,0.8);
+    ['f1','f2','f3','f4','f5','f6'].forEach((id,j)=>{
+      const el=document.getElementById(id);if(!el)return;
+      setTimeout(()=>{el.style.transition='opacity .6s ease,transform .7s cubic-bezier(.16,1,.3,1)';el.style.opacity='1';el.style.transform='translateY(0)';},200+j*100);
+    });
+    // apri prima FAQ
+    setTimeout(()=>{
+      const first=document.getElementById('f1');
+      if(first)toggleFaq(first.querySelector('.faq-q'));
+    },1200);
+  }
+  if(idx===6){
+    fi('h1',0.2,0.9);
+    setTimeout(()=>{document.getElementById('ct1').classList.add('go');},560);
+    setTimeout(()=>{document.getElementById('ct2').classList.add('go');},900);
+    fi('h2',1.6,0.9);fi('h3',2.4,1.0);fi('h4',3.2,0.8);
+  }
+}
+
+function updateUI(){
+  document.querySelectorAll('.nd').forEach((d,i)=>d.classList.toggle('on',i===cur2));
+  document.getElementById('nc').textContent=String(cur2+1).padStart(2,'0');
+  document.getElementById('bar').style.width=((cur2+1)/IDS.length*100)+'%';
+  document.getElementById('hint').classList.remove('on');
+}
+
+/* SCROLL */
+let lastW=0;
+window.addEventListener('wheel',e=>{const now=Date.now();if(now-lastW<950)return;lastW=now;if(e.deltaY>20)go(cur2+1);if(e.deltaY<-20)go(cur2-1);},{passive:true});
+let ty=0;
+window.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+window.addEventListener('touchend',e=>{const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)<60)return;const now=Date.now();if(now-lastW<950)return;lastW=now;if(d>0)go(cur2+1);else go(cur2-1);},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight')go(cur2+1);if(e.key==='ArrowUp'||e.key==='ArrowLeft')go(cur2-1);});
+
+/* QUOTE */
+function sq(idx){document.querySelectorAll('.qi').forEach((q,i)=>q.classList.toggle('on',i===idx));document.querySelectorAll('.qd').forEach((d,i)=>d.classList.toggle('on',i===idx));}
+
+/* ACCORDION PERCORSI */
+function toggleSub(btn){
+  const sub=btn.nextElementSibling;
+  const isOpen=sub.classList.contains('open');
+  btn.classList.toggle('open',!isOpen);
+  sub.classList.toggle('open',!isOpen);
+}
+
+/* FAQ */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(f=>{f.classList.remove('open');});
+  if(!isOpen)item.classList.add('open');
+}
+
+/* INIT */
+updateUI();switchVid(0);
+setTimeout(()=>{document.getElementById('tr').classList.add('hide');animScene(0);},400);
+</script>
+</body>
+</html>
